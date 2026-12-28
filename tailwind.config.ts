@@ -10,6 +10,7 @@ const config: Config = {
       colors: {
         accent: "#2ecfba",
         dark: "#1c2d2d",
+        page: "#fffefa",
       },
       fontFamily: {
         sans: ["Inter", "system-ui", "sans-serif"],

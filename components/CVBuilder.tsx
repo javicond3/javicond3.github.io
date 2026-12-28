@@ -478,7 +478,7 @@ export default function CVBuilder({ cvData }: CVBuilderProps) {
   });
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: "#f8fffe" }}>
+    <div className="min-h-screen" style={{ backgroundColor: "#fffefa" }}>
       <main id="main-content" className="px-6 lg:px-24 py-10 w-full space-y-5">
         <div>
           <h1 className="text-2xl font-extrabold text-gray-900 mb-1">Generate CV</h1>

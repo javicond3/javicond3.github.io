@@ -31,7 +31,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-white text-gray-900 antialiased min-h-screen`}>
+      <body className={`${inter.className} bg-page text-gray-900 antialiased min-h-screen`}>
         <SearchProvider years={getAllYears()}>
           {/* Top nav */}
           <header className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#1c2d2d" }}>

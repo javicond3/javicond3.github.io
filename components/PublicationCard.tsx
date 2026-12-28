@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FaChevronDown, FaQuoteLeft } from "react-icons/fa";
 import { Publication } from "@/data/publications";
 import EntryBullet, { SelectableProps } from "./EntryBullet";
 import TagChips from "./TagChips";
 import CopyButton from "./CopyButton";
 import { publicationToBibtex } from "@/utils/bibtex";
+import { paperByText, paperPdfOf } from "@/utils/paperPdfs";
 import { originalLinkMeta, openAccessLinkMeta, dataRepoLinkMeta, diffusionLinkMeta, LinkMeta } from "@/utils/linkIcons";
 
 interface Props {
@@ -114,6 +115,11 @@ export default function PublicationCard({ publication, selectable }: Props) {
     publication.doi && `doi: ${publication.doi.startsWith('http') ? publication.doi : `https://doi.org/${publication.doi}`}.`,
     publication.jcr && `(${publication.type === 'Conference' ? '' : 'JCR '}${publication.jcr}).`,
   ].filter(Boolean).join(' ');
+
+  // lets the bottom bar download the PDF of this paper when it is selected
+  useEffect(() => {
+    paperByText.set(copyText, paperPdfOf(publication));
+  }, [copyText, publication]);
 
   return (
     <div className="flex gap-0 items-start group">

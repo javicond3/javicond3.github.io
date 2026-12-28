@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node tools/fetch-upm-pdfs.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
@@ -12,6 +13,7 @@
     "@types/file-saver": "^2.0.7",
     "docx": "^9.6.1",
     "file-saver": "^2.0.5",
+    "jszip": "^3.10.2",
     "next": "15.1.7",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

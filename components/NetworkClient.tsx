@@ -20,7 +20,7 @@ export default function NetworkClient({ data }: { data: CoauthorData }) {
 
   if (!checked) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#f8fffe" }}>
+      <div className="min-h-screen flex items-center justify-center" style={{ backgroundColor: "#fffefa" }}>
         <div className="text-gray-500 text-sm">Checking authentication…</div>
       </div>
     );

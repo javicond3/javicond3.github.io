@@ -3,6 +3,8 @@
 import { useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { copySelection, refSelection, refLabels, getServerSelection } from "@/utils/copySelection";
+import { paperByText, PaperPdf } from "@/utils/paperPdfs";
+import DownloadPapersButton from "./DownloadPapersButton";
 
 /**
  * Bottom bar for the items picked with "Add" and the links picked with "Ref": copy each set at
@@ -17,6 +19,8 @@ export default function CopyTray() {
   const [open, setOpen] = useState(false);
   const router = useRouter();
   if (items.length === 0 && refs.length === 0) return null;
+
+  const papers = items.map((t) => paperByText.get(t)).filter((p): p is PaperPdf => !!p);
 
   const copy = async (kind: "items" | "refs") => {
     try {
@@ -132,6 +136,15 @@ export default function CopyTray() {
             >
               {copied === "items" ? "Copied!" : "Copy all"}
             </button>
+            {papers.length > 0 && (
+              <DownloadPapersButton
+                papers={papers}
+                label="Download PDFs"
+                zipName="papers-selected.zip"
+                className={pill}
+                style={{ backgroundColor: "#2ecfba", color: "#1c2d2d" }}
+              />
+            )}
           </>
         )}
         {refs.length > 0 && (

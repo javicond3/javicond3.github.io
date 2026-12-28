@@ -22,6 +22,7 @@ import {
   CALL_TYPE_COLORS,
   CALL_TYPE_PALETTE,
 } from "@/utils/buildDashboardData";
+import { isAuthenticated } from "@/utils/auth";
 import { useSearch } from "./SearchContext";
 import { compileTextQuery, compileTagQuery, SEARCH_PLACEHOLDER } from "@/utils/searchQuery";
 import { normalizeSearchText } from "@/utils/normalizeSearch";
@@ -436,7 +437,7 @@ function DonutBreakdown({ rows, total, totalLabel }: { rows: BreakdownRow[]; tot
         className="w-20 h-20 rounded-full flex-shrink-0 relative"
         style={{ background: gradient }}
       >
-        <div className="absolute inset-[6px] rounded-full bg-white flex items-center justify-center">
+        <div className="absolute inset-[6px] rounded-full bg-page flex items-center justify-center">
           <span className="text-[11px] font-bold" style={{ color: "#1c2d2d" }}>{totalLabel}</span>
         </div>
       </div>
@@ -470,7 +471,7 @@ function MoneyDonutBreakdown({ rows, total, totalLabel }: { rows: MoneyBreakdown
   return (
     <div className="flex flex-col items-center sm:items-start gap-4 sm:flex-row">
       <div className="w-20 h-20 rounded-full flex-shrink-0 relative" style={{ background: gradient }}>
-        <div className="absolute inset-[6px] rounded-full bg-white flex items-center justify-center px-1">
+        <div className="absolute inset-[6px] rounded-full bg-page flex items-center justify-center px-1">
           <span className="text-[9px] font-bold text-center leading-tight" style={{ color: "#1c2d2d" }}>{totalLabel}</span>
         </div>
       </div>
@@ -493,7 +494,7 @@ function MoneyDonutBreakdown({ rows, total, totalLabel }: { rows: MoneyBreakdown
 
 function Card({ title, right, children }: { title: string; right?: React.ReactNode; children: React.ReactNode }) {
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 p-5">
+    <div className="bg-page rounded-2xl border border-gray-200 p-5">
       <div className="flex items-center justify-between mb-4">
         <h3 className="text-sm font-bold" style={{ color: "#1c2d2d" }}>{title}</h3>
         {right && <span className="text-xs text-gray-400 font-medium">{right}</span>}
@@ -526,6 +527,9 @@ export default function Dashboard({ data }: { data: DashboardData }) {
     clearKeywords,
   } = useSearch();
   const [hoveredYear, setHoveredYear] = useState<number | null>(null);
+  // Private contract amounts are only shown when logged in
+  const [authed, setAuthed] = useState(false);
+  useEffect(() => setAuthed(isAuthenticated()), []);
   const activeYears = hoveredYear != null ? [hoveredYear] : selectedYears;
   const interaction: YearInteraction = {
     selectedYears,
@@ -540,7 +544,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
   return (
     <ScrollSyncContext.Provider value={scrollSync}>
     <section id="dashboard" className="scroll-mt-20 space-y-4">
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center gap-2">
+      <div className="bg-page rounded-2xl border border-gray-200 p-4 flex items-center gap-2">
         <span className="text-xs font-bold text-gray-500 mr-1 whitespace-nowrap">Search:</span>
         <input
           type="text"
@@ -559,7 +563,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
           </button>
         )}
       </div>
-      <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center gap-2 flex-wrap">
+      <div className="bg-page rounded-2xl border border-gray-200 p-4 flex items-center gap-2 flex-wrap">
         <span className="text-xs font-bold text-gray-500 mr-1">Filter by year:</span>
         <button
           onClick={clearYears}
@@ -588,7 +592,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         ))}
       </div>
       {data.topics.length > 0 && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center gap-2 flex-wrap">
+        <div className="bg-page rounded-2xl border border-gray-200 p-4 flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold text-gray-500 mr-1">Filter by topic:</span>
           {[null, ...data.topics].map((t) => {
             const on = t === null ? topicFilters.length === 0 : topicFilters.includes(normalizeSearchText(t));
@@ -606,7 +610,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         </div>
       )}
       {data.keywords.length > 0 && (
-        <div className="bg-white rounded-2xl border border-gray-200 p-4 flex items-center gap-1.5 flex-wrap">
+        <div className="bg-page rounded-2xl border border-gray-200 p-4 flex items-center gap-1.5 flex-wrap">
           <span className="text-xs font-bold text-gray-500 mr-1">Filter by keyword:</span>
           {[null, ...data.keywords].map((k) => {
             const on = k === null ? keywordFilters.length === 0 : keywordFilters.includes(normalizeSearchText(k));
@@ -739,14 +743,17 @@ export default function Dashboard({ data }: { data: DashboardData }) {
         const typeCats = projectTypeCategories();
         const callCats = callTypeCategoriesOf(scopes);
 
+        const fundedProjects = authed ? filteredProjects : filteredProjects.filter((p) => p.tipo !== "Private");
+        const fundingCats = authed ? callCats : callCats.filter((c) => c.label !== "Private");
+
         const projectsChart = computeAxisChart(filteredProjects, (p) => p.year, () => 1, typeCats, data.years, 90);
         const callTypeChart = computeAxisChart(filteredProjects, (p) => p.year, () => 1, callCats, data.years, 90);
-        const fundingChart = computeAxisChart(filteredProjects, (p) => p.year, (p) => p.money, callCats, data.years, 90, 500_000);
+        const fundingChart = computeAxisChart(fundedProjects, (p) => p.year, (p) => p.money, fundingCats, data.years, 90, 500_000);
 
         const projD = breakdownForYears(projectsChart, activeYears, computeBreakdown(filteredProjects, typeCats), filteredProjects.length);
         const callD = breakdownForYears(callTypeChart, activeYears, computeBreakdown(filteredProjects, callCats), filteredProjects.length);
-        const fundingFallback = computeMoneyBreakdown(filteredProjects, callCats, (p) => p.money);
-        const fundD = moneyBreakdownForYears(fundingChart, activeYears, fundingFallback, filteredProjects.reduce((s, p) => s + p.money, 0));
+        const fundingFallback = computeMoneyBreakdown(fundedProjects, fundingCats, (p) => p.money);
+        const fundD = moneyBreakdownForYears(fundingChart, activeYears, fundingFallback, fundedProjects.reduce((s, p) => s + p.money, 0));
 
         return (
           <Card title="Projects & funding">
@@ -781,7 +788,7 @@ export default function Dashboard({ data }: { data: DashboardData }) {
                   <span className="text-xs text-gray-400 font-medium">{fundD.totalLabel} total</span>
                 </div>
                 <FundingAxisChart chart={fundingChart} {...interaction} />
-                <Legend items={callCats.map((c) => ({ label: c.label, color: c.color }))} />
+                <Legend items={fundingCats.map((c) => ({ label: c.label, color: c.color }))} />
               </div>
               <MoneyDonutBreakdown rows={fundD.rows} total={fundD.total} totalLabel={fundD.totalLabel} />
             </div>

@@ -892,7 +892,7 @@ export default function CoauthorGraph({ data }: { data: CoauthorData }) {
               flexWrap: 'wrap',
               margin: '12px 0 0',
               padding: 14,
-              background: '#fff',
+              background: '#fffefa',
               border: '1px solid #e5e7eb',
               borderRadius: 16,
             }}
@@ -929,7 +929,7 @@ export default function CoauthorGraph({ data }: { data: CoauthorData }) {
               flexWrap: 'wrap',
               margin: '10px 0 0',
               padding: 16,
-              background: '#fff',
+              background: '#fffefa',
               border: '1px solid #e5e7eb',
               borderRadius: 16,
             }}
@@ -966,7 +966,7 @@ export default function CoauthorGraph({ data }: { data: CoauthorData }) {
               flexWrap: 'wrap',
               margin: '10px 0 0',
               padding: 16,
-              background: '#fff',
+              background: '#fffefa',
               border: '1px solid #e5e7eb',
               borderRadius: 16,
             }}

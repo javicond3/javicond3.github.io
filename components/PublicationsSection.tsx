@@ -1,6 +1,8 @@
 import SubToggle from "./SubToggle";
 import { publications, conferencePublications, bookPublications, otherPublications, getReviewerData, Publication } from "@/data/publications";
 import PublicationCard from "./PublicationCard";
+import DownloadPapersButton from "./DownloadPapersButton";
+import { paperPdfOf } from "@/utils/paperPdfs";
 import { normalizeSearchText } from "@/utils/normalizeSearch";
 import { yearDataAttrs } from "@/utils/extractYearRange";
 import { pubSearchText } from "@/utils/searchText";
@@ -47,8 +49,16 @@ function PublicationGroup({ pubs }: { pubs: Publication[] }) {
 
 export default function PublicationsSection() {
   const { journals: reviewerJournals, conferences: reviewerConferences, books: reviewerBooks } = getReviewerData();
+  const allPapers = [...publications, ...conferencePublications, ...bookPublications, ...otherPublications].map(paperPdfOf);
   return (
     <>
+      <DownloadPapersButton
+        papers={allPapers}
+        label="Download all papers (.zip)"
+        zipName="papers-javier-conde.zip"
+        className="mb-4 px-3 py-1 rounded-full text-xs font-bold hover:brightness-95"
+        style={{ backgroundColor: "#2ecfba", color: "#1c2d2d" }}
+      />
       <section id="journal-publications" className="scroll-mt-20" data-search-group>
         <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Journal Publications <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={publications.length}>({publications.length})</span></h2>
         <PublicationGroup pubs={publications} />
