@@ -30,12 +30,11 @@ const copyright = `© ${now.toLocaleString("en-EU", { month: "short" })} ${now.g
 export default function Footer() {
   return (
     <footer
-      className="sticky bottom-0 z-40 py-2"
-      style={{ backgroundColor: "#1c2d2d" }}
+      className="sticky bottom-0 z-40 py-2 bg-bar border-t border-bar-line"
     >
       <div className="px-6 lg:px-24 flex items-center justify-between">
         {/* Copyright — bottom right */}
-        <p className="text-[11px] text-gray-500 capitalize">{copyright}</p>
+        <p className="text-[11px] text-[#565751] capitalize">{copyright}</p>
                 {/* Social icons */}
         <div className="flex gap-4">
           {links.map(({ label, href, icon }) => (
@@ -45,7 +44,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={label}
-              className="text-gray-400 transition-colors hover:text-[#2ecfba]"
+              className="text-[#565751] transition-colors hover:text-teal-ink"
             >
               {icon}
             </a>

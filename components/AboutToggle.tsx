@@ -22,8 +22,8 @@ export default function AboutToggle({ children, count }: { children: React.React
         >
           {open ? "−" : "+"}
         </button>
-        <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#1c2d2d' }}>
-          Position and Education{" "}
+        <h1 className="text-[34px]">
+          <span className="marker">Position and Education</span>{" "}
           {count != null && (
             <span
               className="search-count text-gray-400 font-semibold text-base align-middle"

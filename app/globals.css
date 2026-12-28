@@ -7,6 +7,31 @@
   --dark:   #1c2d2d;
 }
 
+/* Typography: Georgia for the headings, the system font for everything else */
+.site {
+  color: #20211f;
+}
+.site :is(h1, h2, h3) {
+  font-family: Georgia, serif;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+}
+/* counters and +/- buttons inside a heading keep the text font */
+.site :is(h1, h2, h3) :is(.search-count, button) {
+  font-family: system-ui, sans-serif;
+  letter-spacing: normal;
+}
+/* highlighter stroke under the main titles and the current menu entry */
+.marker {
+  background: linear-gradient(transparent 74%, #8be6d9 0, #8be6d9 94%, transparent 0);
+}
+/* small uppercase labels */
+.site p.uppercase {
+  font-weight: 700;
+  letter-spacing: 1.75px;
+}
+
 @layer utilities {
   .text-accent {
     color: var(--accent);

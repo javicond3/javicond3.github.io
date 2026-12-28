@@ -32,8 +32,8 @@ export default function InternationalToggle({ children, count }: { children: Rea
         >
           {open ? "−" : "+"}
         </button>
-        <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#1c2d2d' }}>
-          International{" "}
+        <h1 className="text-[34px]">
+          <span className="marker">International</span>{" "}
           {count != null && (
             <span
               className="search-count text-gray-400 font-semibold text-base align-middle"

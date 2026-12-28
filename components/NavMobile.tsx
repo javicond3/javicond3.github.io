@@ -77,7 +77,7 @@ export default function NavMobile() {
       <button
         onClick={() => setOpen((v) => !v)}
         aria-label="Toggle menu"
-        className="text-gray-300 hover:text-white p-1"
+        className="text-[#565751] hover:text-teal-ink p-1"
       >
         {open ? (
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -93,16 +93,16 @@ export default function NavMobile() {
       {/* Dropdown */}
       {open && (
         <div
-          className="absolute top-14 left-0 right-0 z-50 shadow-lg text-sm"
-          style={{ backgroundColor: "#1c2d2d" }}
+          className="absolute top-12 left-0 right-0 z-50 shadow-lg text-sm"
+          style={{ backgroundColor: "#fffefa", borderBottom: "1px solid #deded5" }}
         >
           {sections.map((section) => (
-            <div key={section.label} style={{ borderBottom: "1px solid #2ecfba22" }}>
+            <div key={section.label} style={{ borderBottom: "1px solid #ecece4" }}>
               {section.items.length === 0 ? (
                 <a
                   href={section.href!}
                   onClick={(e) => { e.preventDefault(); handleNav(section.href!); }}
-                  className="block px-5 py-3 text-gray-300 hover:text-white font-medium"
+                  className="block px-5 py-3 text-[#565751] hover:text-teal-ink font-medium"
                 >
                   {section.label}
                 </a>
@@ -110,7 +110,7 @@ export default function NavMobile() {
                 <>
                   <button
                     onClick={() => setExpanded(expanded === section.label ? null : section.label)}
-                    className="w-full flex items-center justify-between px-5 py-3 text-gray-300 hover:text-white font-medium text-left"
+                    className="w-full flex items-center justify-between px-5 py-3 text-[#565751] hover:text-teal-ink font-medium text-left"
                   >
                     {section.label}
                     <svg
@@ -121,14 +121,14 @@ export default function NavMobile() {
                     </svg>
                   </button>
                   {expanded === section.label && (
-                    <div style={{ backgroundColor: "#162525" }}>
+                    <div style={{ backgroundColor: "#f9f9f3" }}>
                       {section.items.map((item) => (
                         <a
                           key={item.href}
                           href={item.href}
                           onClick={(e) => { e.preventDefault(); handleNav(item.href); }}
-                          className="block px-8 py-2.5 text-gray-400 hover:text-white"
-                          style={{ borderTop: "1px solid #2ecfba11" }}
+                          className="block px-8 py-2.5 text-[#686963] hover:text-teal-ink"
+                          style={{ borderTop: "1px solid #ecece4" }}
                         >
                           {item.label}
                         </a>
@@ -140,17 +140,19 @@ export default function NavMobile() {
             </div>
           ))}
           {authed && (
-            <div style={{ borderBottom: "1px solid #2ecfba22" }}>
+            <div style={{ borderBottom: "1px solid #ecece4" }}>
               <a
                 href="/network"
                 onClick={(e) => { e.preventDefault(); close(); router.push("/network"); }}
-                className="block px-5 py-3 text-gray-300 hover:text-white font-medium"
+                className="block px-5 py-3 text-[#565751] hover:text-teal-ink font-medium"
               >
                 Network
               </a>
             </div>
           )}
-           <NavAuthButton isIcon={false} />
+          <div className="px-5 py-3 font-medium">
+            <NavAuthButton isIcon={false} />
+          </div>
         </div>
       )}
     </div>

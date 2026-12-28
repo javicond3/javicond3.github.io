@@ -23,7 +23,7 @@ function PublicationGroup({ pubs }: { pubs: Publication[] }) {
     <div className="space-y-3">
       {sortedYears.map((year) => (
         <div key={year} data-search-group>
-          <h3 className="text-xl font-bold mb-4 pb-1 border-b" style={{ color: '#1c2d2d', borderColor: '#2ecfba' }}>
+          <h3 className="text-xl font-bold mb-4 pb-1 border-b" style={{ borderColor: '#2ecfba' }}>
             {year} <span className="search-count text-gray-400 font-semibold text-xs align-middle" data-total={byYear[year].length}>({byYear[year].length})</span>
           </h3>
           <div>
@@ -60,25 +60,25 @@ export default function PublicationsSection() {
         style={{ backgroundColor: "#2ecfba", color: "#1c2d2d" }}
       />
       <section id="journal-publications" className="scroll-mt-20" data-search-group>
-        <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Journal Publications <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={publications.length}>({publications.length})</span></h2>
+        <h2 className="text-2xl font-bold mb-3"><SubToggle />Journal Publications <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={publications.length}>({publications.length})</span></h2>
         <PublicationGroup pubs={publications} />
       </section>
 
       <section id="conference-publications" className="scroll-mt-20 mt-8" data-search-group>
-        <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Conference Papers <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={conferencePublications.length}>({conferencePublications.length})</span></h2>
+        <h2 className="text-2xl font-bold mb-3"><SubToggle />Conference Papers <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={conferencePublications.length}>({conferencePublications.length})</span></h2>
         <PublicationGroup pubs={conferencePublications} />
       </section>
 
       {bookPublications.length > 0 && (
         <section id="books" className="scroll-mt-20 mt-8" data-search-group>
-          <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Books <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={bookPublications.length}>({bookPublications.length})</span></h2>
+          <h2 className="text-2xl font-bold mb-3"><SubToggle />Books <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={bookPublications.length}>({bookPublications.length})</span></h2>
           <PublicationGroup pubs={bookPublications} />
         </section>
       )}
 
       {otherPublications.length > 0 && (
         <section id="other-publications" className="scroll-mt-20 mt-8" data-search-group>
-          <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Other Publications <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={otherPublications.length}>({otherPublications.length})</span></h2>
+          <h2 className="text-2xl font-bold mb-3"><SubToggle />Other Publications <span className="search-count text-gray-400 font-semibold text-sm align-middle" data-total={otherPublications.length}>({otherPublications.length})</span></h2>
           <PublicationGroup pubs={otherPublications} />
         </section>
       )}
@@ -89,7 +89,7 @@ export default function PublicationsSection() {
           className="scroll-mt-20 mt-8"
           data-search={normalizeSearchText(["reviewer", ...reviewerJournals, ...reviewerBooks, ...reviewerConferences].join(" "))}
         >
-          <h2 className="text-2xl font-bold mb-3" style={{ color: '#2ecfba' }}><SubToggle />Reviewer</h2>
+          <h2 className="text-2xl font-bold mb-3"><SubToggle />Reviewer</h2>
           <p className="text-[0.95rem] leading-relaxed text-gray-800">
             {`Reviewer in ${reviewerJournals.length} journals such as `}
             {reviewerJournals.map((j, i) => (

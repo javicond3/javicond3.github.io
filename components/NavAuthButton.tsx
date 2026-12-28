@@ -34,7 +34,7 @@ export default function NavAuthButton({isIcon = true}: {isIcon?: boolean}) {
         onClick={handleClick}
         aria-label={authed ? "Go to Admin" : "Admin Login"}
         title={authed ? "Go to Admin" : "Admin Login"}
-        className="text-gray-300 transition-colors hover:text-[#2ecfba] flex items-center"
+        className="text-[#565751] transition-colors hover:text-teal-ink flex items-center"
       >
         {isIcon ? (
           <>

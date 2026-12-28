@@ -27,7 +27,7 @@ export default function NavInternational() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((v) => !v)}
-        className="text-gray-300 transition-colors hover:text-accent flex items-center gap-1 text-sm font-medium"
+        className={`flex items-center gap-1 text-sm font-semibold px-px pt-0.5 pb-[3px] transition-colors hover:text-teal-ink ${open ? "marker text-ink" : "text-[#565751]"}`}
       >
         International
         <svg className="w-3 h-3 mt-px" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -38,14 +38,14 @@ export default function NavInternational() {
       {open && (
         <div
           className="absolute right-0 mt-2 w-44 rounded shadow-lg py-1 text-sm"
-          style={{ backgroundColor: "#1c2d2d", border: "1px solid #2ecfba33" }}
+          style={{ backgroundColor: "#fffefa", border: "1px solid #deded5" }}
         >
           {items.map((item) => (
             <a
               key={item.href}
               href={item.href}
               onClick={(e) => { e.preventDefault(); setOpen(false); navigateToHash(item.href); }}
-              className="block px-4 py-2 text-gray-300 hover:text-white transition-colors"
+              className="block px-4 py-2 text-[#565751] hover:text-teal-ink hover:bg-teal-soft/50 transition-colors"
             >
               {item.label}
             </a>

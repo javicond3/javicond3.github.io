@@ -496,7 +496,7 @@ function Card({ title, right, children }: { title: string; right?: React.ReactNo
   return (
     <div className="bg-page rounded-2xl border border-gray-200 p-5">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-bold" style={{ color: "#1c2d2d" }}>{title}</h3>
+        <h3 className="text-sm font-bold">{title}</h3>
         {right && <span className="text-xs text-gray-400 font-medium">{right}</span>}
       </div>
       {children}

@@ -89,10 +89,10 @@ export default function Home() {
         </div>
 
         <div className="flex-1 min-w-0 space-y-3">
-          <h1 className="text-4xl font-extrabold text-gray-900 tracking-tight">
-            Javier Conde
+          <h1 className="text-[clamp(42px,4.7vw,68px)]">
+            <span className="marker">Javier Conde</span>
           </h1>
-          <p className="text-base text-gray-500 font-medium">
+          <p className="font-serif text-[19px] sm:text-[21px] leading-[1.46] text-[#474844]">
             Associate Professor · Universidad Politécnica de Madrid
           </p>
           <BioSection stats={bioStats} />

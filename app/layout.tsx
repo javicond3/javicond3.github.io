@@ -1,7 +1,6 @@
 import HashScroll from "@/components/HashScroll";
 import CopyTray from "@/components/CopyTray";
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
 import NavPublications from "@/components/NavPublications";
@@ -16,8 +15,6 @@ import { SearchProvider } from "@/components/SearchContext";
 import { getAllYears } from "@/utils/getAllYears";
 import Link from "next/link";
 
-const inter = Inter({ subsets: ["latin"] });
-
 export const metadata: Metadata = {
   title: "Javier Conde | Associate Professor at Universidad Politécnica de Madrid (UPM)",
   description:
@@ -31,17 +28,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth">
-      <body className={`${inter.className} bg-page text-gray-900 antialiased min-h-screen`}>
+      <body className="site font-sans bg-page antialiased min-h-screen">
         <SearchProvider years={getAllYears()}>
           {/* Top nav */}
-          <header className="sticky top-0 z-50 shadow-md" style={{ backgroundColor: "#1c2d2d" }}>
-            <div className="px-6 lg:px-24 h-14 flex items-center justify-between relative">
-              <Link className="font-bold tracking-tight" style={{ color: "#2ecfba" }} href="/">
+          <header className="sticky top-0 z-50 bg-bar border-b border-bar-line">
+            <div className="px-6 lg:px-24 h-12 flex items-center justify-between relative">
+              <Link className="font-serif font-bold text-[21px] tracking-[-0.04em] text-ink" href="/">
                 Javier Conde
               </Link>
               {/* Desktop nav */}
-              <nav className="hidden md:flex gap-6 text-sm font-medium items-center">
-                <Link href="/#about" className="text-gray-300 transition-colors hover:text-accent">
+              <nav className="hidden md:flex gap-[22px] text-sm font-semibold items-center">
+                <Link href="/#about" className="text-[#565751] transition-colors hover:text-teal-ink">
                   About
                 </Link>
                 <NavPublications />

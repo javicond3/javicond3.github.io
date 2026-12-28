@@ -192,7 +192,7 @@ function H1Header({
       >
         {expanded ? "−" : "+"}
       </button>
-      <h1 className="text-3xl font-extrabold tracking-tight" style={{ color: '#1c2d2d' }}>
+      <h1 className="text-3xl font-extrabold tracking-tight">
         {label}
         <CountPill selected={selectedCount} total={total} />
       </h1>
@@ -210,7 +210,7 @@ function H2Header({
     <div className={`flex items-center gap-2 mb-3 ${className ?? ""}`}>
       <SelectAllCheckbox state={state} onChange={onSelectAll} label={label} />
       <ExpandButton expanded={expanded} onClick={onToggleExpand} label={label} />
-      <h2 className="text-2xl font-bold" style={{ color: '#2ecfba' }}>
+      <h2 className="text-2xl font-bold">
         {label}
         <CountPill selected={selectedCount} total={total} />
       </h2>
@@ -228,7 +228,7 @@ function H3Header({
     <div className="flex items-center gap-2 mb-3">
       <SelectAllCheckbox state={state} onChange={onSelectAll} label={label} />
       <ExpandButton expanded={expanded} onClick={onToggleExpand} label={label} />
-      <h3 className="text-lg font-semibold" style={{ color: '#2ecfba' }}>
+      <h3 className="text-lg font-semibold">
         {label}
         <CountPill selected={selectedCount} total={total} />
       </h3>
@@ -794,7 +794,7 @@ export default function CVBuilder({ cvData }: CVBuilderProps) {
                       className="w-4 h-4 rounded cursor-pointer flex-shrink-0"
                       style={{ accentColor: "#2ecfba" }}
                     />
-                    <h2 className="text-2xl font-bold" style={{ color: '#2ecfba' }}>Reviewer</h2>
+                    <h2 className="text-2xl font-bold">Reviewer</h2>
                   </div>
                   <p className="text-[0.95rem] leading-relaxed text-gray-800">
                     {`Reviewer in ${cvData.reviewerData.journals.length} journals such as `}
